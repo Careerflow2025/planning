@@ -3,6 +3,7 @@ import { getAllReportSlugs } from "@/data/report-seo";
 import { BLOG_CATEGORIES } from "@/lib/blog/categories";
 import { categoryCounts } from "@/lib/blog/queries";
 import { absoluteUrl, categoryPath } from "@/lib/blog/seo";
+import { areaReportPath, getAllAreaReportParams } from "@/data/areas";
 
 // Static routes + the 66 planning-document guides + blog hub and category
 // pages. Individual articles live in /blog/sitemap/<n>.xml (see
@@ -17,6 +18,7 @@ const STATIC_ROUTES: Array<{
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/planning-documents", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/planning-assessments-by-area", changeFrequency: "monthly", priority: 0.7 },
   { path: "/planning-law", changeFrequency: "weekly", priority: 0.6 },
   { path: "/reports", changeFrequency: "monthly", priority: 0.6 },
   { path: "/professionals", changeFrequency: "monthly", priority: 0.5 },
@@ -42,6 +44,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
+    });
+  }
+
+  for (const { slug, area } of getAllAreaReportParams()) {
+    entries.push({
+      url: absoluteUrl(areaReportPath(slug, area)),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     });
   }
 
