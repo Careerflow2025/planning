@@ -60,6 +60,11 @@ export default function PlanningDocumentsPage() {
           <p className="text-muted text-lg mt-2 max-w-2xl">
             Every report and statement you may need for your UK planning application — explained simply.
           </p>
+          <p className="mt-3">
+            <Link href="/planning-assessments-by-area" className="text-sm font-semibold text-primary hover:underline">
+              Browse planning assessments by area
+            </Link>
+          </p>
 
           {/* Search */}
           <div className="mt-6 max-w-xl relative">

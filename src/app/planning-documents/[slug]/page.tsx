@@ -3,6 +3,10 @@ import Link from "next/link";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import { getReportSEOBySlug, getAllReportSlugs } from "@/data/report-seo";
+import { areaReportPath, getReleasedAreasForReport } from "@/data/areas";
+
+// The "by area" links grow as area pages are released each day.
+export const revalidate = 21600;
 
 export function generateStaticParams() {
   return getAllReportSlugs().map((slug) => ({ slug }));
@@ -22,6 +26,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const report = getReportSEOBySlug(slug);
   if (!report) notFound();
+  const areas = getReleasedAreasForReport(report.slug);
 
   return (
     <>
@@ -139,6 +144,26 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               ))}
             </div>
           </section>
+
+          {areas.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold mb-4">{report.h1} by area</h2>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
+                {areas.map((area) => (
+                  <li key={area.slug}>
+                    <Link href={areaReportPath(report.slug, area.slug)} className="text-sm text-gray-700 hover:text-primary hover:underline">
+                      {report.h1} in {area.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4">
+                <Link href="/planning-assessments-by-area" className="text-sm font-semibold text-primary hover:underline">
+                  All planning assessments by area
+                </Link>
+              </p>
+            </section>
+          )}
 
           {/* Back link */}
           <div className="pt-6 border-t border-gray-200">
