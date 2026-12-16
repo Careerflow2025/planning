@@ -3,28 +3,37 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
+import EnquiryForm from "@/components/EnquiryForm";
+import JsonLd from "@/components/blog/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/blog/seo";
 import { getReportSEOBySlug } from "@/data/report-seo";
 import {
-  AREAS,
+  AREA_STATS_DATE,
   NATION_POLICY,
+  areaHubPath,
   areaReportPath,
-  getAllAreaReportParams,
   getAreaBySlug,
-  getFeaturedReports,
-  isFeaturedReport,
+  getLondonNote,
+  getReleasedAreasForReport,
+  getReleasedPairs,
+  getReleasedReportsForArea,
+  isReleased,
 } from "@/data/areas";
 
 type PageParams = { slug: string; area: string };
 
-// Only the featured report x area pairs exist; anything else is a 404.
-export const dynamicParams = false;
+// Pages are released in daily batches (see src/data/areas.ts). Pairs already
+// live at build time are prerendered; later batches render on first request.
+// A pair that is not released yet is a 404 until its day comes.
+export const dynamicParams = true;
+export const revalidate = 21600;
 
 export function generateStaticParams(): PageParams[] {
-  return getAllAreaReportParams();
+  return getReleasedPairs().map(({ report, area }) => ({ slug: report.slug, area: area.slug }));
 }
 
 function resolve(params: PageParams) {
-  if (!isFeaturedReport(params.slug)) return null;
+  if (!isReleased(params.slug, params.area)) return null;
   const report = getReportSEOBySlug(params.slug);
   const area = getAreaBySlug(params.area);
   if (!report || !area) return null;
@@ -42,19 +51,39 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   };
 }
 
+const formatNumber = (value: number) => value.toLocaleString("en-GB");
+
 export default async function AreaReportPage({ params }: { params: Promise<PageParams> }) {
   const found = resolve(await params);
   if (!found) notFound();
   const { report, area } = found;
 
   const policy = NATION_POLICY[area.nation];
-  const localNote = area.reportNotes?.[report.slug];
-  const otherReports = getFeaturedReports().filter((r) => r.slug !== report.slug);
-  const otherAreas = AREAS.filter((a) => a.slug !== area.slug);
+  const localNote = getLondonNote(area, report.slug);
+  const otherReports = getReleasedReportsForArea(area.slug).filter((r) => r.slug !== report.slug);
+  const otherAreas = getReleasedAreasForReport(report.slug).filter((a) => a.slug !== area.slug);
+
+  const stats = area.stats;
+  const statRows = stats
+    ? [
+        { label: "Listed buildings", value: stats.listedBuildings },
+        { label: "Conservation areas", value: stats.conservationAreas },
+        { label: "Scheduled monuments", value: stats.scheduledMonuments },
+        { label: "Registered parks and gardens", value: stats.parksAndGardens },
+      ].filter((row): row is { label: string; value: number } => row.value !== null)
+    : [];
 
   return (
     <>
       <Header />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Planning Documents", href: "/planning-documents" },
+          { name: report.h1, href: `/planning-documents/${report.slug}` },
+          { name: area.name, href: areaReportPath(report.slug, area.slug) },
+        ])}
+      />
 
       <article className="py-10 md:py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
@@ -72,9 +101,18 @@ export default async function AreaReportPage({ params }: { params: Promise<PageP
             {report.h1} in {area.name}
           </h1>
 
-          <p className="text-lg text-muted leading-relaxed mb-8">
+          <p className="text-lg text-muted leading-relaxed mb-6">
             This guide covers the {report.h1} for planning applications in {area.name} ({area.region}):
             who decides your application, which policies it is tested against, and when the report is needed.
+          </p>
+
+          <p className="mb-8">
+            <a
+              href="#request"
+              className="inline-flex px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-hover transition-colors shadow-lg"
+            >
+              Request a {report.h1} in {area.name}
+            </a>
           </p>
 
           {policy.note && (
@@ -99,22 +137,28 @@ export default async function AreaReportPage({ params }: { params: Promise<PageP
             {localNote && <p className="text-gray-700 leading-relaxed mt-3">{localNote}</p>}
           </section>
 
-          <div className="bg-primary rounded-2xl p-6 mb-10 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h3 className="text-lg font-bold text-white">
-                Need a {report.h1} for a site in {area.name}?
-              </h3>
-              <p className="text-primary-light text-sm mt-0.5">
-                Enter the postcode and we check the site constraints for you.
+          {statRows.length > 0 && (
+            <section className="mb-8">
+              <h2 className="text-xl font-bold mb-3">Protected heritage in {area.name}</h2>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                Sites that are listed, or that sit in or next to a protected area, usually need more
+                supporting reports. The {area.name} planning authority area contains:
               </p>
-            </div>
-            <Link
-              href="/"
-              className="flex-shrink-0 px-6 py-3 bg-white text-primary font-semibold rounded-xl hover:bg-gray-50 transition-colors shadow-lg"
-            >
-              Get Started
-            </Link>
-          </div>
+              <dl className="grid grid-cols-2 gap-3">
+                {statRows.map((row) => (
+                  <div key={row.label} className="rounded-xl border border-gray-200 p-4">
+                    <dt className="text-xs text-muted uppercase tracking-wider font-medium">{row.label}</dt>
+                    <dd className="text-2xl font-bold text-gray-900 mt-1">{formatNumber(row.value)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-xs text-muted mt-3">
+                Source: planning.data.gov.uk, the government planning data platform, counted on {AREA_STATS_DATE}.
+                Contains public sector information licensed under the Open Government Licence v3.0.
+                The council holds the definitive records.
+              </p>
+            </section>
+          )}
 
           <section className="mb-8">
             <h2 className="text-xl font-bold mb-3">What is a {report.h1}?</h2>
@@ -144,38 +188,46 @@ export default async function AreaReportPage({ params }: { params: Promise<PageP
             </p>
           </section>
 
-          <section className="mb-10">
-            <h2 className="text-xl font-bold mb-4">Other planning assessments in {area.name}</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-              {otherReports.map((r) => (
-                <li key={r.slug}>
-                  <Link href={areaReportPath(r.slug, area.slug)} className="text-sm text-gray-700 hover:text-primary hover:underline">
-                    {r.h1} in {area.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <section id="request" className="mb-10 scroll-mt-24">
+            <EnquiryForm assessment={report.h1} area={area.name} />
           </section>
 
-          <section className="mb-10">
-            <h2 className="text-xl font-bold mb-4">{report.h1} in other areas</h2>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
-              {otherAreas.map((a) => (
-                <li key={a.slug}>
-                  <Link href={areaReportPath(report.slug, a.slug)} className="text-sm text-gray-700 hover:text-primary hover:underline">
-                    {a.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {otherReports.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-xl font-bold mb-4">Other planning assessments in {area.name}</h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                {otherReports.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={areaReportPath(r.slug, area.slug)} className="text-sm text-gray-700 hover:text-primary hover:underline">
+                      {r.h1} in {area.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-          <div className="pt-6 border-t border-gray-200">
-            <Link
-              href="/planning-assessments-by-area"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-            >
-              All planning assessments by area
+          {otherAreas.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-xl font-bold mb-4">{report.h1} in other areas</h2>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
+                {otherAreas.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={areaReportPath(report.slug, a.slug)} className="text-sm text-gray-700 hover:text-primary hover:underline">
+                      {a.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div className="pt-6 border-t border-gray-200 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={areaHubPath(area.slug)} className="text-sm font-semibold text-primary hover:underline">
+              All planning assessments in {area.name}
+            </Link>
+            <Link href="/planning-assessments-by-area" className="text-sm font-semibold text-primary hover:underline">
+              All areas
             </Link>
           </div>
         </div>

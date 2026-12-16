@@ -1,0 +1,744 @@
+{
+ "source": "https://www.planning.data.gov.uk",
+ "fetched": "2026-12-16",
+ "stats": {
+  "manchester": {
+   "listed-building": 863,
+   "conservation-area": 34,
+   "scheduled-monument": 6,
+   "park-and-garden": 8
+  },
+  "birmingham": {
+   "scheduled-monument": 15,
+   "conservation-area": 29,
+   "listed-building": 1546,
+   "park-and-garden": 14
+  },
+  "leeds": {
+   "conservation-area": 80,
+   "scheduled-monument": 58,
+   "park-and-garden": 15,
+   "listed-building": 2381
+  },
+  "liverpool": {
+   "listed-building": 1570,
+   "scheduled-monument": 5,
+   "conservation-area": 36,
+   "park-and-garden": 10
+  },
+  "sheffield": {
+   "conservation-area": 35,
+   "scheduled-monument": 24,
+   "listed-building": 1116,
+   "park-and-garden": 11
+  },
+  "bristol": {
+   "listed-building": 2157,
+   "scheduled-monument": 24,
+   "park-and-garden": 9,
+   "conservation-area": 33
+  },
+  "newcastle-upon-tyne": {
+   "park-and-garden": 7,
+   "scheduled-monument": 41,
+   "listed-building": 731,
+   "conservation-area": 12
+  },
+  "nottingham": {
+   "scheduled-monument": 10,
+   "park-and-garden": 10,
+   "conservation-area": 31,
+   "listed-building": 808
+  },
+  "leicester": {
+   "scheduled-monument": 10,
+   "conservation-area": 25,
+   "listed-building": 415,
+   "park-and-garden": 6
+  },
+  "coventry": {
+   "listed-building": 318,
+   "conservation-area": 18,
+   "scheduled-monument": 11,
+   "park-and-garden": 4
+  },
+  "southampton": {
+   "conservation-area": 44,
+   "listed-building": 322,
+   "park-and-garden": 3,
+   "scheduled-monument": 40
+  },
+  "portsmouth": {
+   "conservation-area": 25,
+   "listed-building": 456,
+   "scheduled-monument": 16,
+   "park-and-garden": 3
+  },
+  "brighton-and-hove": {
+   "park-and-garden": 5,
+   "conservation-area": 32,
+   "scheduled-monument": 3,
+   "listed-building": 1200
+  },
+  "oxford": {
+   "conservation-area": 18,
+   "park-and-garden": 15,
+   "listed-building": 1184,
+   "scheduled-monument": 10
+  },
+  "cambridge": {
+   "conservation-area": 18,
+   "scheduled-monument": 5,
+   "listed-building": 844,
+   "park-and-garden": 12
+  },
+  "reading": {
+   "scheduled-monument": 2,
+   "listed-building": 521,
+   "park-and-garden": 5,
+   "conservation-area": 15
+  },
+  "milton-keynes": {
+   "conservation-area": 27,
+   "park-and-garden": 5,
+   "scheduled-monument": 48,
+   "listed-building": 1116
+  },
+  "watford": {
+   "listed-building": 94,
+   "conservation-area": 10,
+   "scheduled-monument": 0,
+   "park-and-garden": 1
+  },
+  "norwich": {
+   "park-and-garden": 11,
+   "listed-building": 1039,
+   "scheduled-monument": 22,
+   "conservation-area": 19
+  },
+  "york": {
+   "listed-building": 1616,
+   "scheduled-monument": 22,
+   "park-and-garden": 5,
+   "conservation-area": 34
+  },
+  "plymouth": {
+   "scheduled-monument": 34,
+   "park-and-garden": 6,
+   "conservation-area": 15,
+   "listed-building": 790
+  },
+  "camden": {
+   "conservation-area": 40,
+   "listed-building": 1971,
+   "scheduled-monument": 1,
+   "park-and-garden": 15
+  },
+  "westminster": {
+   "conservation-area": 56,
+   "scheduled-monument": 3,
+   "listed-building": 4015,
+   "park-and-garden": 26
+  },
+  "city-of-london": {
+   "conservation-area": 28,
+   "listed-building": 637,
+   "scheduled-monument": 52,
+   "park-and-garden": 5
+  },
+  "hackney": {
+   "conservation-area": 37,
+   "scheduled-monument": 2,
+   "park-and-garden": 3,
+   "listed-building": 555
+  },
+  "islington": {
+   "scheduled-monument": 1,
+   "conservation-area": 41,
+   "park-and-garden": 1,
+   "listed-building": 1050
+  },
+  "tower-hamlets": {
+   "conservation-area": 61,
+   "scheduled-monument": 9,
+   "park-and-garden": 5,
+   "listed-building": 916
+  },
+  "southwark": {
+   "conservation-area": 56,
+   "listed-building": 919,
+   "scheduled-monument": 9,
+   "park-and-garden": 5
+  },
+  "lambeth": {
+   "scheduled-monument": 0,
+   "conservation-area": 63,
+   "listed-building": 953,
+   "park-and-garden": 8
+  },
+  "kensington-and-chelsea": {
+   "listed-building": 1350,
+   "conservation-area": 41,
+   "park-and-garden": 15,
+   "scheduled-monument": 2
+  },
+  "hammersmith-and-fulham": {
+   "listed-building": 268,
+   "conservation-area": 47,
+   "scheduled-monument": 1,
+   "park-and-garden": 3
+  },
+  "wandsworth": {
+   "listed-building": 312,
+   "conservation-area": 46,
+   "scheduled-monument": 0,
+   "park-and-garden": 7
+  },
+  "haringey": {
+   "listed-building": 289,
+   "conservation-area": 30,
+   "park-and-garden": 2,
+   "scheduled-monument": 0
+  },
+  "lewisham": {
+   "listed-building": 367,
+   "park-and-garden": 3,
+   "conservation-area": 30,
+   "scheduled-monument": 1
+  },
+  "newham": {
+   "scheduled-monument": 2,
+   "listed-building": 125,
+   "park-and-garden": 2,
+   "conservation-area": 8
+  },
+  "barnet": {
+   "conservation-area": 16,
+   "scheduled-monument": 1,
+   "listed-building": 652,
+   "park-and-garden": 5
+  },
+  "brent": {
+   "park-and-garden": 3,
+   "conservation-area": 23,
+   "scheduled-monument": 0,
+   "listed-building": 93
+  },
+  "ealing": {
+   "listed-building": 309,
+   "conservation-area": 30,
+   "scheduled-monument": 6,
+   "park-and-garden": 3
+  },
+  "croydon": {
+   "listed-building": 180,
+   "park-and-garden": 3,
+   "conservation-area": 22,
+   "scheduled-monument": 8
+  },
+  "bromley": {
+   "conservation-area": 73,
+   "park-and-garden": 5,
+   "listed-building": 412,
+   "scheduled-monument": 9
+  },
+  "greenwich": {
+   "conservation-area": 14,
+   "scheduled-monument": 13,
+   "park-and-garden": 4,
+   "listed-building": 540
+  },
+  "enfield": {
+   "conservation-area": 24,
+   "scheduled-monument": 5,
+   "listed-building": 302,
+   "park-and-garden": 5
+  },
+  "harrow": {
+   "conservation-area": 27,
+   "park-and-garden": 4,
+   "scheduled-monument": 9,
+   "listed-building": 295
+  },
+  "hillingdon": {
+   "conservation-area": 40,
+   "scheduled-monument": 5,
+   "park-and-garden": 2,
+   "listed-building": 436
+  },
+  "hounslow": {
+   "listed-building": 519,
+   "conservation-area": 45,
+   "scheduled-monument": 6,
+   "park-and-garden": 6
+  },
+  "redbridge": {
+   "listed-building": 134,
+   "scheduled-monument": 0,
+   "conservation-area": 19,
+   "park-and-garden": 2
+  },
+  "waltham-forest": {
+   "conservation-area": 15,
+   "park-and-garden": 0,
+   "scheduled-monument": 0,
+   "listed-building": 118
+  },
+  "richmond-upon-thames": {
+   "listed-building": 819,
+   "scheduled-monument": 6,
+   "park-and-garden": 15,
+   "conservation-area": 86
+  },
+  "kingston-upon-thames": {
+   "listed-building": 163,
+   "park-and-garden": 0,
+   "conservation-area": 27,
+   "scheduled-monument": 6
+  },
+  "merton": {
+   "park-and-garden": 4,
+   "conservation-area": 28,
+   "listed-building": 243,
+   "scheduled-monument": 3
+  },
+  "sutton": {
+   "listed-building": 209,
+   "park-and-garden": 1,
+   "conservation-area": 15,
+   "scheduled-monument": 6
+  },
+  "bexley": {
+   "conservation-area": 31,
+   "park-and-garden": 4,
+   "scheduled-monument": 3,
+   "listed-building": 114
+  },
+  "havering": {
+   "conservation-area": 11,
+   "listed-building": 146,
+   "park-and-garden": 1,
+   "scheduled-monument": 3
+  },
+  "barking-and-dagenham": {
+   "conservation-area": 4,
+   "scheduled-monument": 1,
+   "listed-building": 49,
+   "park-and-garden": 0
+  },
+  "bradford": {
+   "park-and-garden": 15,
+   "scheduled-monument": 199,
+   "conservation-area": 65,
+   "listed-building": 2313
+  },
+  "wakefield": {
+   "listed-building": 752,
+   "park-and-garden": 5,
+   "scheduled-monument": 24,
+   "conservation-area": 0
+  },
+  "hull": {
+   "park-and-garden": 2,
+   "listed-building": 480,
+   "scheduled-monument": 2,
+   "conservation-area": 26
+  },
+  "rotherham": {
+   "listed-building": 532,
+   "scheduled-monument": 37,
+   "conservation-area": 28,
+   "park-and-garden": 5
+  },
+  "doncaster": {
+   "park-and-garden": 4,
+   "scheduled-monument": 52,
+   "conservation-area": 46,
+   "listed-building": 809
+  },
+  "barnsley": {
+   "scheduled-monument": 24,
+   "park-and-garden": 4,
+   "listed-building": 668,
+   "conservation-area": 18
+  },
+  "kirklees": {
+   "scheduled-monument": 19,
+   "conservation-area": 58,
+   "listed-building": 3040,
+   "park-and-garden": 4
+  },
+  "sunderland": {
+   "conservation-area": 14,
+   "listed-building": 373,
+   "park-and-garden": 2,
+   "scheduled-monument": 10
+  },
+  "gateshead": {
+   "scheduled-monument": 14,
+   "conservation-area": 22,
+   "listed-building": 250,
+   "park-and-garden": 3
+  },
+  "middlesbrough": {
+   "listed-building": 128,
+   "conservation-area": 8,
+   "scheduled-monument": 3,
+   "park-and-garden": 1
+  },
+  "darlington": {
+   "park-and-garden": 3,
+   "listed-building": 553,
+   "scheduled-monument": 20,
+   "conservation-area": 17
+  },
+  "salford": {
+   "listed-building": 247,
+   "conservation-area": 16,
+   "scheduled-monument": 5,
+   "park-and-garden": 3
+  },
+  "bolton": {
+   "conservation-area": 26,
+   "scheduled-monument": 4,
+   "park-and-garden": 5,
+   "listed-building": 361
+  },
+  "stockport": {
+   "scheduled-monument": 5,
+   "conservation-area": 37,
+   "park-and-garden": 2,
+   "listed-building": 404
+  },
+  "oldham": {
+   "scheduled-monument": 3,
+   "park-and-garden": 3,
+   "conservation-area": 37,
+   "listed-building": 536
+  },
+  "rochdale": {
+   "listed-building": 366,
+   "scheduled-monument": 2,
+   "conservation-area": 30,
+   "park-and-garden": 4
+  },
+  "wigan": {
+   "listed-building": 362,
+   "park-and-garden": 1,
+   "conservation-area": 23,
+   "scheduled-monument": 12
+  },
+  "bury": {
+   "listed-building": 255,
+   "conservation-area": 12,
+   "scheduled-monument": 4,
+   "park-and-garden": 0
+  },
+  "trafford": {
+   "conservation-area": 21,
+   "scheduled-monument": 1,
+   "listed-building": 267,
+   "park-and-garden": 3
+  },
+  "tameside": {
+   "conservation-area": 9,
+   "scheduled-monument": 4,
+   "listed-building": 337,
+   "park-and-garden": 1
+  },
+  "blackpool": {
+   "listed-building": 56,
+   "conservation-area": 7,
+   "scheduled-monument": 0,
+   "park-and-garden": 1
+  },
+  "preston": {
+   "scheduled-monument": 3,
+   "park-and-garden": 8,
+   "conservation-area": 11,
+   "listed-building": 482
+  },
+  "blackburn-with-darwen": {
+   "conservation-area": 13,
+   "listed-building": 228,
+   "scheduled-monument": 6,
+   "park-and-garden": 6
+  },
+  "lancaster": {
+   "park-and-garden": 3,
+   "conservation-area": 37,
+   "scheduled-monument": 35,
+   "listed-building": 1321
+  },
+  "warrington": {
+   "conservation-area": 16,
+   "scheduled-monument": 13,
+   "listed-building": 392,
+   "park-and-garden": 0
+  },
+  "derby": {
+   "conservation-area": 16,
+   "scheduled-monument": 7,
+   "listed-building": 387,
+   "park-and-garden": 3
+  },
+  "lincoln": {
+   "listed-building": 420,
+   "scheduled-monument": 26,
+   "conservation-area": 11,
+   "park-and-garden": 3
+  },
+  "chesterfield": {
+   "listed-building": 248,
+   "conservation-area": 0,
+   "scheduled-monument": 2,
+   "park-and-garden": 1
+  },
+  "mansfield": {
+   "scheduled-monument": 4,
+   "listed-building": 246,
+   "park-and-garden": 1,
+   "conservation-area": 11
+  },
+  "wolverhampton": {
+   "conservation-area": 1,
+   "scheduled-monument": 4,
+   "listed-building": 381,
+   "park-and-garden": 2
+  },
+  "stoke-on-trent": {
+   "park-and-garden": 5,
+   "conservation-area": 22,
+   "scheduled-monument": 5,
+   "listed-building": 212
+  },
+  "solihull": {
+   "conservation-area": 0,
+   "park-and-garden": 1,
+   "scheduled-monument": 14,
+   "listed-building": 388
+  },
+  "dudley": {
+   "listed-building": 272,
+   "park-and-garden": 2,
+   "scheduled-monument": 10,
+   "conservation-area": 22
+  },
+  "walsall": {
+   "park-and-garden": 3,
+   "conservation-area": 18,
+   "listed-building": 171,
+   "scheduled-monument": 5
+  },
+  "sandwell": {
+   "listed-building": 209,
+   "conservation-area": 9,
+   "park-and-garden": 4,
+   "scheduled-monument": 7
+  },
+  "worcester": {
+   "listed-building": 725,
+   "conservation-area": 18,
+   "scheduled-monument": 20,
+   "park-and-garden": 1
+  },
+  "telford-and-wrekin": {
+   "conservation-area": 7,
+   "scheduled-monument": 27,
+   "listed-building": 804,
+   "park-and-garden": 2
+  },
+  "luton": {
+   "conservation-area": 5,
+   "park-and-garden": 2,
+   "scheduled-monument": 3,
+   "listed-building": 85
+  },
+  "peterborough": {
+   "park-and-garden": 5,
+   "scheduled-monument": 69,
+   "listed-building": 947,
+   "conservation-area": 29
+  },
+  "southend-on-sea": {
+   "conservation-area": 14,
+   "listed-building": 110,
+   "scheduled-monument": 6,
+   "park-and-garden": 1
+  },
+  "ipswich": {
+   "conservation-area": 15,
+   "scheduled-monument": 10,
+   "park-and-garden": 3,
+   "listed-building": 465
+  },
+  "colchester": {
+   "park-and-garden": 4,
+   "scheduled-monument": 48,
+   "conservation-area": 24,
+   "listed-building": 1571
+  },
+  "chelmsford": {
+   "conservation-area": 25,
+   "listed-building": 1015,
+   "park-and-garden": 6,
+   "scheduled-monument": 18
+  },
+  "st-albans": {
+   "scheduled-monument": 19,
+   "conservation-area": 45,
+   "park-and-garden": 2,
+   "listed-building": 835
+  },
+  "stevenage": {
+   "conservation-area": 7,
+   "park-and-garden": 0,
+   "listed-building": 130,
+   "scheduled-monument": 3
+  },
+  "bedford": {
+   "listed-building": 1354,
+   "scheduled-monument": 72,
+   "conservation-area": 27,
+   "park-and-garden": 8
+  },
+  "harlow": {
+   "conservation-area": 10,
+   "scheduled-monument": 12,
+   "listed-building": 180,
+   "park-and-garden": 2
+  },
+  "three-rivers": {
+   "conservation-area": 18,
+   "listed-building": 353,
+   "park-and-garden": 1,
+   "scheduled-monument": 3
+  },
+  "hertsmere": {
+   "listed-building": 322,
+   "scheduled-monument": 4,
+   "conservation-area": 16,
+   "park-and-garden": 4
+  },
+  "slough": {
+   "listed-building": 105,
+   "scheduled-monument": 2,
+   "park-and-garden": 1,
+   "conservation-area": 5
+  },
+  "guildford": {
+   "listed-building": 1089,
+   "conservation-area": 40,
+   "scheduled-monument": 34,
+   "park-and-garden": 8
+  },
+  "woking": {
+   "conservation-area": 25,
+   "listed-building": 196,
+   "scheduled-monument": 5,
+   "park-and-garden": 3
+  },
+  "crawley": {
+   "conservation-area": 11,
+   "listed-building": 105,
+   "scheduled-monument": 4,
+   "park-and-garden": 0
+  },
+  "worthing": {
+   "scheduled-monument": 0,
+   "conservation-area": 25,
+   "listed-building": 210,
+   "park-and-garden": 0
+  },
+  "eastbourne": {
+   "scheduled-monument": 6,
+   "park-and-garden": 1,
+   "listed-building": 133,
+   "conservation-area": 12
+  },
+  "hastings": {
+   "park-and-garden": 2,
+   "listed-building": 571,
+   "scheduled-monument": 6,
+   "conservation-area": 18
+  },
+  "maidstone": {
+   "conservation-area": 45,
+   "listed-building": 2030,
+   "scheduled-monument": 27,
+   "park-and-garden": 5
+  },
+  "canterbury": {
+   "scheduled-monument": 56,
+   "listed-building": 1888,
+   "park-and-garden": 2,
+   "conservation-area": 98
+  },
+  "winchester": {
+   "listed-building": 1460,
+   "conservation-area": 19,
+   "scheduled-monument": 65,
+   "park-and-garden": 7
+  },
+  "medway": {
+   "conservation-area": 24,
+   "listed-building": 649,
+   "scheduled-monument": 77,
+   "park-and-garden": 2
+  },
+  "basingstoke-and-deane": {
+   "conservation-area": 43,
+   "listed-building": 1619,
+   "park-and-garden": 10,
+   "scheduled-monument": 63
+  },
+  "buckinghamshire": {
+   "conservation-area": 184,
+   "park-and-garden": 38,
+   "scheduled-monument": 145,
+   "listed-building": 5885
+  },
+  "bournemouth-christchurch-and-poole": {
+   "conservation-area": 47,
+   "park-and-garden": 5,
+   "scheduled-monument": 37,
+   "listed-building": 758
+  },
+  "swindon": {
+   "listed-building": 664,
+   "park-and-garden": 3,
+   "scheduled-monument": 54,
+   "conservation-area": 28
+  },
+  "exeter": {
+   "listed-building": 1000,
+   "conservation-area": 20,
+   "scheduled-monument": 18,
+   "park-and-garden": 3
+  },
+  "gloucester": {
+   "conservation-area": 14,
+   "park-and-garden": 0,
+   "scheduled-monument": 23,
+   "listed-building": 468
+  },
+  "cheltenham": {
+   "listed-building": 1135,
+   "scheduled-monument": 6,
+   "park-and-garden": 3,
+   "conservation-area": 7
+  },
+  "bath-and-north-east-somerset": {
+   "scheduled-monument": 59,
+   "park-and-garden": 14,
+   "conservation-area": 35,
+   "listed-building": 3760
+  },
+  "torbay": {
+   "listed-building": 865,
+   "park-and-garden": 6,
+   "conservation-area": 24,
+   "scheduled-monument": 11
+  }
+ }
+}

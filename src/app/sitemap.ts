@@ -3,7 +3,7 @@ import { getAllReportSlugs } from "@/data/report-seo";
 import { BLOG_CATEGORIES } from "@/lib/blog/categories";
 import { categoryCounts } from "@/lib/blog/queries";
 import { absoluteUrl, categoryPath } from "@/lib/blog/seo";
-import { areaReportPath, getAllAreaReportParams } from "@/data/areas";
+import { areaHubPath, areaReportPath, getReleasedAreas, getReleasedPairs, releaseDate } from "@/data/areas";
 
 // Static routes + the 66 planning-document guides + blog hub and category
 // pages. Individual articles live in /blog/sitemap/<n>.xml (see
@@ -47,10 +47,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  for (const { slug, area } of getAllAreaReportParams()) {
+  // Area pages are released in daily batches; only live ones are listed, and
+  // lastmod is the day each page went live.
+  for (const area of getReleasedAreas()) {
     entries.push({
-      url: absoluteUrl(areaReportPath(slug, area)),
+      url: absoluteUrl(areaHubPath(area.slug)),
       lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.6,
+    });
+  }
+  for (const { report, area } of getReleasedPairs()) {
+    entries.push({
+      url: absoluteUrl(areaReportPath(report.slug, area.slug)),
+      lastModified: releaseDate(report.slug, area.slug),
       changeFrequency: "monthly",
       priority: 0.6,
     });
